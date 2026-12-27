@@ -178,26 +178,44 @@ addEventListener('keydown', e => {
 /* ---------- five slow breaths: in for 4 seconds, out for 6 ---------- */
 let breathing = 0, lock = null;
 const BREATHS = 5, IN = 4000, OUT = 6000;
-const cue = text => { $('cue').textContent = text; };
+const layersOfLight = [...$('orb').querySelectorAll('i')], dots = [...$('dots').children];
+// How far each layer opens: [closed, open]. The outer ones reach further and trail behind.
+const REACH = [[.44, 1.06], [.43, .92], [.42, .79], [.41, .67], [.52, .8]];
+let cueTimer;
+const cue = text => {
+  $('cue').classList.add('fade');
+  clearTimeout(cueTimer);
+  cueTimer = setTimeout(() => { $('cue').textContent = text; $('cue').classList.remove('fade'); }, 260);
+};
 async function startBreath() {
   if (busy) return;
-  const run = ++breathing, orb = $('orb').firstElementChild;
+  const run = ++breathing;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const wait = ms => new Promise((ok, no) => setTimeout(() => run === breathing ? ok() : no(), ms));
-  const grow = (from, to, ms) => { if (!calm) orb.animate([{ transform: `scale(${from})` }, { transform: `scale(${to})` }], { duration: ms, easing: 'cubic-bezier(.4,0,.5,1)', fill: 'forwards' }); };
+  const move = (opening, ms) => layersOfLight.forEach((layer, i) => {
+    if (calm) return;
+    const trail = opening ? (3 - Math.min(i, 3)) * 170 : Math.min(i, 3) * 170;
+    const ends = opening ? REACH[i] : [...REACH[i]].reverse();
+    layer.animate(ends.map(s => ({ transform: `scale(${s})` })), { duration: ms - 510, delay: trail, easing: 'cubic-bezier(.42,0,.4,1)', fill: 'both' });
+  });
   $('moment').hidden = true; $('breath').hidden = false;
-  orb.getAnimations().forEach(a => a.cancel());
+  layersOfLight.forEach((layer, i) => {
+    layer.getAnimations().filter(a => !(a instanceof CSSAnimation)).forEach(a => a.cancel());
+    layer.style.transform = `scale(${calm ? (REACH[i][0] + REACH[i][1]) / 2 : REACH[i][0]})`;
+  });
+  dots.forEach(d => d.classList.remove('done'));
   navigator.wakeLock?.request('screen').then(l => { run === breathing ? lock = l : l.release(); }).catch(() => {});
   $('stop').focus({ preventScroll: true });
   try {
-    cue('Get comfortable'); $('left').textContent = 'Five slow breaths, about a minute';
+    $('cue').textContent = ''; cue('Settle in');
     await wait(3000);
     for (let i = 0; i < BREATHS; i++) {
-      $('left').textContent = i === BREATHS - 1 ? 'Last one' : `${BREATHS - i} breaths to go`;
-      cue('Breathe in'); grow(.42, 1, IN); await wait(IN);
-      cue('Breathe out'); grow(1, .42, OUT); await wait(OUT);
+      cue('Breathe in'); move(true, IN); await wait(IN);
+      cue('Breathe out'); move(false, OUT); await wait(OUT);
+      dots[i].classList.add('done');
+      $('dots').setAttribute('aria-label', `${i + 1} of ${BREATHS} breaths done`);
     }
-    cue('Now read it again'); $('left').textContent = '';
+    cue('Read it again');
     await wait(2200);
     stopBreath();
   } catch { /* stopped early, which is fine */ }
@@ -334,21 +352,22 @@ async function makePicture() {
   x.fillStyle = dark ? `rgba(255,255,255,${photo.busy ? .52 : .34})` : 'rgba(12,20,34,.32)'; x.fillRect(0, 0, W, H);
   x.fillStyle = dark ? '#152a38' : '#fff';
   const [text, by] = current;
-  let size = 88, lines;
+  let size = 76, lines;
   const wrap = () => {
-    x.font = `400 ${size}px Newsreader`;
+    x.font = `italic 500 ${size}px Literata`;
     lines = []; let line = '';
     for (const word of text.split(' ')) {
       if (line && x.measureText(line + ' ' + word).width > W - 200) { lines.push(line); line = word; } else line = line ? line + ' ' + word : word;
     }
     lines.push(line);
   };
-  await document.fonts.load('400 88px Newsreader');
-  do wrap(); while ((lines.length * size * 1.17 > 850 || lines.some(l => x.measureText(l).width > W - 160)) && (size -= 4) > 34);
-  let y = (H - lines.length * size * 1.17 - (by ? 80 : 0)) / 2 + size * .86;
-  for (const l of lines) { x.fillText(l, 100, y); y += size * 1.17; }
-  if (by) { x.font = '400 38px Newsreader'; x.fillText(by, 100, y + 22); }
-  x.font = '400 28px Newsreader'; x.globalAlpha = .85; x.fillText('Mindful Moments', 100, H - 80);
+  await Promise.all(['italic 500 76px Literata', '500 34px Figtree', '500 28px Lora'].map(f => document.fonts.load(f)));
+  x.textAlign = 'center';
+  do wrap(); while ((lines.length * size * 1.36 > 850 || lines.some(l => x.measureText(l).width > W - 160)) && (size -= 4) > 34);
+  let y = (H - lines.length * size * 1.36 - (by ? 80 : 0)) / 2 + size * .86;
+  for (const l of lines) { x.fillText(l, W / 2, y); y += size * 1.36; }
+  if (by) { x.font = '500 34px Figtree'; x.fillText(by, W / 2, y + 26); }
+  x.font = '500 28px Lora'; x.fillText('Mindful Moments', W / 2, H - 76);
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .92));
 }
 $('picture').onclick = async () => {

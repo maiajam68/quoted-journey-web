@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, build step, server or account.
 
 - `public/js/quotes.js`: the quotes, grouped by need
 - `public/js/app.js`: the app. The photo list is near the top
-- `public/app.css`: styles. One font, Newsreader
+- `public/app.css`: styles. Type and buttons follow AWAKE (Literata, Lora, Figtree)
 - `public/sw.js`: offline support. Raise `VERSION` when a photo, font or icon changes
 - `wrangler.jsonc`: Cloudflare settings
 
