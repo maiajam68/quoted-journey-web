@@ -43,10 +43,9 @@ blockquote.long{font-size:clamp(26px,4.3vw,46px)}
 body:not(.onlight) :is(blockquote,figcaption,h1,#needs,#actions,header,#tabs){text-shadow:0 1px 16px rgba(8,14,26,.45)}
 figcaption{margin-top:18px;font-size:20px}
 figcaption:empty{display:none}
-#actions{display:flex;justify-content:space-between;width:100%;max-width:520px;flex:none}
-#actions button{flex:1;font-size:15px;line-height:1.2;display:grid;justify-items:center;gap:5px;padding:8px 0}
-#actions b{font-weight:inherit}
-svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#actions{display:flex;justify-content:space-between;width:100%;max-width:460px;flex:none}
+#actions button{flex:1;min-height:56px;display:grid;place-items:center}
+svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #keep[aria-pressed=true] path{fill:currentColor}
 
 #breath{align-items:center;justify-content:center;gap:26px;text-align:center}

@@ -3,7 +3,7 @@
 Say what you need, read one line, take a breath. A quiet minute with a quote.
 
 - **What do you need right now?** Calm, courage, kindness, perspective or hope. Asked once a day.
-- **A line that fits**, over a random photo that changes with every quote. Tap, swipe or use the arrow keys.
+- **A line that fits**, over one random photo, picked each time the app opens. Tap, swipe or use the arrow keys.
 - **Breathe:** five slow breaths (4 seconds in, 6 out), about a minute, then read the line again.
 - **Keep and write:** save a line and note what it brings up. Everything stays on the device.
 - **Your own words:** add your own quotes.

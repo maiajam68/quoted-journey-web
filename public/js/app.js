@@ -44,7 +44,7 @@ const draw = (key, list, notThis) => {
   if (bags[key].length > 1 && same(bags[key].at(-1), notThis)) bags[key].unshift(bags[key].pop());
   return bags[key].pop();
 };
-const same = (a, b) => a && b && (a.name ?? a[0]) === (b.name ?? b[0]);
+const same = (a, b) => a && b && a[0] === b[0];
 
 let toastTimer;
 function toast(message, undo) {
@@ -62,17 +62,15 @@ function toast(message, undo) {
   toastTimer = setTimeout(() => $('toast').classList.remove('on'), undo ? 6000 : 3200);
 }
 
-/* ---------- random photo ---------- */
+/* ---------- one random photo each time the app opens ---------- */
 const layers = [...document.querySelectorAll('.photo')];
-let photo, front = 0, photoTurn = 0;
+let photo, front = 0;
 const load = name => { const im = new Image(); im.src = `photos/${name}.webp`; return im.decode().then(() => im); };
-let upcoming;
 async function changePhoto() {
-  const turn = ++photoTurn, pick = upcoming || draw('photo', PHOTOS, photo);
-  upcoming = null;
-  try { await load(pick.name); } catch { return; }          // offline: keep the one we have
-  if (turn !== photoTurn) return;
-  photo = pick;
+  // Any photo except the one from last time.
+  const pick = shuffled(PHOTOS.filter(p => p.name !== state.photo))[0];
+  try { await load(pick.name); } catch { return; }
+  photo = pick; state.photo = pick.name; save();
   front = 1 - front;
   layers[front].style.backgroundImage = `url(photos/${pick.name}.webp)`;
   layers[front].style.backgroundPosition = `${pick.x}% 50%`;
@@ -80,8 +78,6 @@ async function changePhoto() {
   layers[1 - front].classList.remove('on');
   body.classList.toggle('onlight', pick.ink === 'dark');
   body.classList.toggle('busy', !!pick.busy);
-  upcoming = draw('photo', PHOTOS, pick);
-  load(upcoming.name).catch(() => {});
 }
 
 /* ---------- the moment ---------- */
@@ -100,7 +96,6 @@ async function goTo(q) {
   if (busy) return;
   busy = true;
   $('quote').classList.add('away');
-  changePhoto();
   await new Promise(r => setTimeout(r, 460));
   showQuote(q);
   $('quote').classList.remove('away');
@@ -221,7 +216,7 @@ const find = text => state.kept.find(k => k.text === text);
 const paintKeep = () => {
   const on = !!(current && find(current[0]));
   $('keep').setAttribute('aria-pressed', on);
-  $('keep').querySelector('b').textContent = on ? 'Kept' : 'Keep';
+  $('keep').title = on ? 'Kept. Tap to remove' : 'Keep';
 };
 function keepCurrent() {
   let item = find(current[0]);
@@ -278,7 +273,7 @@ function paintKept() {
     ...state.own.filter(q => !inKept.has(q[0])).map(q => ({ text: q[0], by: q[1], own: q, need: 'own' })),
     ...state.kept,
   ];
-  if (!rows.length) box.append(el('li', 'none', 'Nothing here yet. Tap Keep on a line you like, or add your own above.'));
+  if (!rows.length) box.append(el('li', 'none', 'Nothing here yet. Tap the heart on a line you like, or add your own above.'));
   for (const item of rows) {
     const li = el('li'), words = el('button', 'words', item.text), row = el('div', 'row'), tools = el('span');
     words.type = 'button';
