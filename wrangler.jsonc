@@ -1,0 +1,6 @@
+{
+  // Cloudflare: a plain static site. No build step and no server.
+  "name": "quoted-journey",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
