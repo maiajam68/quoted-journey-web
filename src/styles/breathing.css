@@ -1,0 +1,102 @@
+/* The breathing orb: five uneven layers of light, each a little behind the last. */
+#breath {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 38px);
+  text-align: center;
+}
+#orb {
+  position: relative;
+  width: min(88vw, 52vh, 470px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+#orb i {
+  --a: 0.2;
+  position: absolute;
+  inset: 0;
+  transform: scale(0.36);
+  border-radius: 47% 53% 56% 44%/52% 45% 55% 48%;
+  background: radial-gradient(
+    circle at 42% 36%,
+    rgba(var(--glow), calc(var(--a) * 0.5)),
+    rgba(var(--glow), var(--a)) 62%,
+    rgba(var(--rim), calc(var(--a) * 1.25)) 100%
+  );
+  animation: turn 38s linear infinite;
+}
+#orb i:nth-child(2) {
+  --a: 0.24;
+  border-radius: 54% 46% 45% 55%/47% 55% 45% 53%;
+  animation-duration: 31s;
+  animation-direction: reverse;
+}
+#orb i:nth-child(3) {
+  --a: 0.28;
+  border-radius: 45% 55% 52% 48%/55% 48% 52% 45%;
+  animation-duration: 26s;
+}
+#orb i:nth-child(4) {
+  --a: 0.34;
+  border-radius: 52% 48% 46% 54%/46% 53% 47% 54%;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+#orb i:nth-child(5) {
+  background: radial-gradient(
+    circle,
+    rgba(var(--core), 0.92),
+    rgba(var(--core), 0.62) 38%,
+    rgba(var(--core), 0) 70%
+  );
+  border-radius: 50%;
+  animation: none;
+}
+#breath {
+  --glow: 196, 220, 255;
+  --rim: 255, 226, 202;
+  --core: 255, 246, 232;
+}
+.onlight #breath {
+  --glow: 92, 146, 176;
+  --rim: 206, 132, 128;
+  --core: 255, 255, 255;
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+#cue {
+  position: relative;
+  margin: 0;
+  font: var(--words);
+  color: #1b3142;
+  text-shadow: none;
+  font-size: clamp(23px, 3.4vw, 30px);
+  line-height: 1.15;
+  max-width: 6.5em;
+  transition: opacity 0.4s;
+}
+#cue.fade {
+  opacity: 0;
+}
+#dots {
+  display: flex;
+  gap: 14px;
+}
+#dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0.75;
+  transition:
+    background 0.8s,
+    opacity 0.8s;
+}
+#dots i.done {
+  background: currentColor;
+  opacity: 1;
+}

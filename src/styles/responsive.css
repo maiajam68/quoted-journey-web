@@ -1,0 +1,100 @@
+@media (max-width: 600px) {
+  dialog:not(#picBox) {
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+  }
+  #tabs {
+    align-self: stretch;
+    max-width: none;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    gap: 8px;
+    margin: 0 calc(-1 * max(18px, 3.4vw));
+    padding: 5px max(18px, 3.4vw);
+  }
+  #tabs button {
+    background: var(--chip);
+  }
+}
+@media (max-width: 350px) {
+  .round {
+    width: 46px;
+    height: 46px;
+  }
+  .main {
+    width: 62px;
+    height: 62px;
+  }
+  #needs button {
+    padding: 0 18px;
+  }
+  #needs button span {
+    font-size: 13.5px;
+  }
+}
+@media (max-height: 700px) {
+  h1 {
+    font-size: 29px;
+    margin-bottom: 16px;
+  }
+  #needs {
+    gap: 7px;
+  }
+  #needs button {
+    min-height: 48px;
+    line-height: 48px;
+  }
+  #needs button:last-child {
+    margin-top: 4px;
+  }
+}
+@media (max-height: 480px) {
+  main {
+    padding-top: calc(62px + env(safe-area-inset-top));
+    padding-bottom: 12px;
+  }
+  blockquote,
+  blockquote.long {
+    font-size: 24px;
+  }
+  figcaption {
+    margin-top: 8px;
+  }
+  h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+    max-width: none;
+  }
+  #needs {
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #needs button {
+    min-height: 46px;
+    line-height: 46px;
+    margin: 0;
+  }
+  #needs button span {
+    display: none;
+  }
+  .main {
+    width: 56px;
+    height: 56px;
+  }
+  .round {
+    width: 46px;
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

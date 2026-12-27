@@ -1,0 +1,66 @@
+.round,
+.main,
+.pill,
+#tabs,
+#needs button {
+  background: var(--chip);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    background 0.3s,
+    color 0.9s,
+    transform 0.3s;
+}
+.round {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.main {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--btn);
+  color: var(--btntx);
+  box-shadow: 0 10px 26px -10px rgba(12, 24, 44, 0.6);
+}
+.pill {
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+:is(.round, .main, .pill, .solid, .soft, #needs button):active {
+  transform: scale(0.95);
+}
+.round[aria-pressed='true'] {
+  background: var(--btn);
+  color: var(--btntx);
+}
+@media (hover: hover) {
+  :is(.round, .pill, #needs button):not([aria-pressed='true']):hover {
+    background: var(--chiph);
+  }
+  .main:hover {
+    transform: translateY(-2px);
+  }
+}
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.main svg {
+  width: 32px;
+  height: 32px;
+}

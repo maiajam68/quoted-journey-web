@@ -1,6 +1,8 @@
 {
-  // Cloudflare: a plain static site. No build step and no server.
+  // Cloudflare serves the built site. "build" runs by itself before each deploy,
+  // so the build command in the Cloudflare dashboard can stay empty.
   "name": "mindfulmoments",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" },
 }
